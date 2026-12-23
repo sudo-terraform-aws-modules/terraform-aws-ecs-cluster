@@ -11,7 +11,3 @@ skip-path:
 skip-check:
   # Retention is caller-controlled through log_retention_days; ECS Exec logs default to 90 days
   - CKV_AWS_338
-  # Logs use CloudWatch default encryption; the module key policy does not grant CloudWatch Logs
-  - CKV_AWS_158
-  # The AWS default key policy applies, which delegates access control to IAM in the owning account
-  - CKV2_AWS_64

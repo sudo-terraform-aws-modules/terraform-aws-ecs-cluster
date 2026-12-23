@@ -10,6 +10,7 @@ All notable changes to this module are documented here. The format follows [Keep
 
 - `create_kms_key`, `kms_key_deletion_window`, `log_retention_days` and `tags` variables
 - KMS key alias and key rotation
+- Log group encryption with the module KMS key
 - `id`, `kms_key_arn` and `log_group_name` outputs
 - Examples, unit tests and CI from the SUDO module template
 

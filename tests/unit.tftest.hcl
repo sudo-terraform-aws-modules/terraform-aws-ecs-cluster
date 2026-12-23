@@ -1,6 +1,12 @@
 # Unit tests run against mock providers, so they need no AWS credentials.
 
-mock_provider "aws" {}
+mock_provider "aws" {
+  mock_resource "aws_kms_key" {
+    defaults = {
+      arn = "arn:aws:kms:eu-west-1:123456789012:key/00000000-0000-0000-0000-000000000000"
+    }
+  }
+}
 mock_provider "random" {}
 
 variables {
@@ -23,6 +29,20 @@ run "secure_defaults" {
   assert {
     condition     = one(aws_ecs_cluster.this.setting).value == "enabled"
     error_message = "Container Insights must be on by default."
+  }
+}
+
+run "log_group_encrypted" {
+  command = apply
+
+  assert {
+    condition     = aws_cloudwatch_log_group.this.kms_key_id == aws_kms_key.this[0].arn
+    error_message = "The log group must be encrypted with the module key."
+  }
+
+  assert {
+    condition     = endswith(jsondecode(aws_kms_key.this[0].policy).Statement[1].Condition.ArnEquals["kms:EncryptionContext:aws:logs:arn"], ":log-group:/ecs/unit-test")
+    error_message = "CloudWatch Logs access to the key must be scoped to the log group."
   }
 }
 
