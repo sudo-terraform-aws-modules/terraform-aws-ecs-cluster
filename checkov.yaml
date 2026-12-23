@@ -1,0 +1,15 @@
+compact: true
+quiet: true
+framework:
+  - terraform
+
+# Examples are demonstration configs - not production hardened.
+# Strict security checks run only on the module root.
+skip-path:
+  - examples/
+
+skip-check:
+  # Retention is caller-controlled through log_retention_days; ECS Exec logs default to 90 days
+  - CKV_AWS_338
+  # Logs use CloudWatch default encryption; the module key policy does not grant CloudWatch Logs
+  - CKV_AWS_158
